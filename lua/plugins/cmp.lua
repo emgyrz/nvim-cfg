@@ -98,15 +98,14 @@ M.config = function()
 
   local capabilities = require('cmp_nvim_lsp').default_capabilities()
   capabilities.textDocument.completion.completionItem.snippetSupport = true
-  require'lspconfig'.cssls.setup {
-    capabilities = capabilities,
+  vim.lsp.config('cssls', {
     on_attach = on_attach,
-  }
-
-
-  require'lspconfig'.emmet_ls.setup{
     capabilities = capabilities,
+  })
+
+  vim.lsp.config('emmet_ls', {
     on_attach = on_attach,
+    capabilities = capabilities,
     init_options = {
       html = {
         options = {
@@ -114,27 +113,21 @@ M.config = function()
         },
       },
     },
-  }
+  })
 
-
-  require'lspconfig'.ts_ls.setup {
-    capabilities = capabilities,
+  vim.lsp.config('ts_ls', {
     on_attach = on_attach,
-    -- settings = {
-    --   completions = {
-    --     -- completeFunctionCalls = true,
-    --   },
-    -- },
-  }
-
-  require'lspconfig'.eslint.setup{
     capabilities = capabilities,
-    on_attach = on_attach,
-  }
+  })
 
-  require'lspconfig'.lua_ls.setup{
-    capabilities = capabilities,
+  vim.lsp.config('eslint', {
     on_attach = on_attach,
+    capabilities = capabilities,
+  })
+
+  vim.lsp.config('lua_ls', {
+    on_attach = on_attach,
+    capabilities = capabilities,
     settings = {
       Lua = {
         diagnostics = {
@@ -142,13 +135,12 @@ M.config = function()
         }
       }
     }
-  }
+  })
 
-  require'lspconfig'.clangd.setup{
-    capabilities = capabilities,
+  vim.lsp.config('clangd', {
     on_attach = on_attach,
-  }
-
+    capabilities = capabilities,
+  })
 
 end
 
