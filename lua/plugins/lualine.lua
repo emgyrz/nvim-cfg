@@ -8,6 +8,9 @@ return {
 
   config = function()
     require('lualine').setup({
+      options = {
+        globalstatus = true,
+      },
       sections = {
         -- можно удалять
         lualine_c = { "aerial" },

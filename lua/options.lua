@@ -8,7 +8,10 @@ opt.relativenumber = false
 opt.number = true
 
 -- высота строки для ввода комманд
-opt.cmdheight = 2
+opt.cmdheight = 1
+
+-- одна общая статусная строка внизу (lualine globalstatus)
+opt.laststatus = 3
 
 opt.tabstop = 2 -- insert 2 spaces for a tab
 opt.shiftwidth = 2 -- the number of spaces inserted for each indentation

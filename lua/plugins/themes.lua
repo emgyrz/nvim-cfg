@@ -1,14 +1,27 @@
+local kanagawa = {
+  "rebelot/kanagawa.nvim",
+  lazy = false,
+  priority = 1000,
+  config = function()
+    require("kanagawa").setup({
+      colors = {
+        theme = {
+          -- the sign/number column gets the editor background instead of a separate stripe
+          all = { ui = { bg_gutter = "none" } },
+        },
+      },
+    })
+    -- variants: kanagawa-wave (default), kanagawa-dragon (darker), kanagawa-lotus (light)
+    vim.cmd([[colorscheme kanagawa]])
+  end,
+}
+
+
+-- not loaded at startup; still available via :colorscheme gruvbox / Snacks.picker.colorschemes()
 local gruvbox = {
   "ellisonleao/gruvbox.nvim",
-  priority = 1000,
-  -- config = true, 
-  opts = {
-
-  },
-  config = function()
-    vim.o.background = "dark" -- or "light" for light mode
-    vim.cmd([[colorscheme gruvbox]])
-  end,
+  lazy = true,
+  opts = {},
 }
 
 
@@ -26,5 +39,6 @@ local tokyonight = {
 
 
 return {
+  kanagawa,
   gruvbox,
 }

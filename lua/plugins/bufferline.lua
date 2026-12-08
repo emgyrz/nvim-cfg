@@ -14,7 +14,16 @@ return {
     local bline = require('bufferline')
     bline.setup{
       options = {
-        separator_style = 'slope'
+        separator_style = 'thin',
+        -- tabs start to the right of nvim-tree
+        offsets = {
+          {
+            filetype = 'NvimTree',
+            text = 'Files',
+            text_align = 'left',
+            separator = true,
+          },
+        },
       }
     }
 

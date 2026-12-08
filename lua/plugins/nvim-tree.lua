@@ -50,7 +50,7 @@ return {
       renderer = {
         full_name = true,
         indent_markers = {
-          -- enable = true
+          enable = true,
         }
       },
 
