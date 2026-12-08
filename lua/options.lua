@@ -14,8 +14,6 @@ opt.tabstop = 2 -- insert 2 spaces for a tab
 opt.shiftwidth = 2 -- the number of spaces inserted for each indentation
 opt.expandtab = true -- convert tabs to spaces
 
-opt.linespace = 11
-
 opt.wrap = false
 
 
@@ -38,9 +36,8 @@ opt.sidescrolloff = 3 -- horizontal
 -- отключает swapfile, нужный для восстановления после сбоя
 opt.swapfile = false
 
--- enable persistent undo
+-- enable persistent undo (stored in ~/.local/state/nvim/undo)
 opt.undofile = true
-opt.undodir = "/tmp/vim_undodir"
 
 
 vim.g['mapleader'] = " "

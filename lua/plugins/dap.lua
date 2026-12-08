@@ -17,10 +17,10 @@ return {
     dap.adapters["pwa-node"] = {
       type = "server",
       host = "localhost",
-      port = "3000",
+      port = "${port}",
       executable = {
         command = os.getenv('HOME') .. '/.local/share/nvim/mason/bin/js-debug-adapter',
-        args = {'3000'},
+        args = { '${port}' },
       }
     }
 

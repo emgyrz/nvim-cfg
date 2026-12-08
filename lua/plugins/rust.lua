@@ -10,7 +10,7 @@ vim.g.rustaceanvim = function() return {
 
     on_attach = function(_client, bufnr)
 
-      require('../config/lsp_keys')(bufnr)
+      require('config.lsp_keys')(bufnr)
 
       vim.keymap.set(
         "n",

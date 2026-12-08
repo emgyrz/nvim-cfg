@@ -4,7 +4,7 @@ local M = {}
 
 local get_listed_bufs = function()
     return vim.tbl_filter(function(bufnr)
-       return api.nvim_buf_get_option(bufnr, "buflisted")
+       return vim.bo[bufnr].buflisted
     end, api.nvim_list_bufs())
 end
 

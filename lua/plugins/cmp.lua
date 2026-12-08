@@ -93,11 +93,10 @@ M.config = function()
 
 
   local on_attach = function (client, bufnr)
-    require('../config/lsp_keys')(bufnr)
+    require('config.lsp_keys')(bufnr)
   end
 
   local capabilities = require('cmp_nvim_lsp').default_capabilities()
-  capabilities.textDocument.completion.completionItem.snippetSupport = true
   vim.lsp.config('cssls', {
     on_attach = on_attach,
     capabilities = capabilities,
