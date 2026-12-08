@@ -6,6 +6,7 @@ return {
     require('auto-session').setup {
 
       session_lens = {
+        picker = 'snacks',
         mappings = {
           delete_session = { "n", "<C-D>" },
           alternate_session = { "n", "<C-S>" },

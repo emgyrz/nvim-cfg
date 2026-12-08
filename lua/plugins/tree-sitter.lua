@@ -4,7 +4,7 @@
 
 local ensure_installed = {
   "c", "lua", "vim", "vimdoc", "query", "markdown", "markdown_inline",
-  "javascript", "typescript", "html", "scss", "css", "rust",
+  "javascript", "typescript", "html", "scss", "css", "rust", "regex",
 }
 
 local function attach(buf, lang)

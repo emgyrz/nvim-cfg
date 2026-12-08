@@ -1,16 +1,8 @@
+-- renders markdown right in the buffer (headings, tables, code blocks, checkboxes);
+-- the raw text comes back on the cursor line. :RenderMarkdown toggle
 return {
-  "iamcco/markdown-preview.nvim",
-
-  cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
-
-  ft = { "markdown" },
-
-  build = function() vim.fn["mkdp#util#install"]() end,
-
-  init = function()
-    vim.g.mkdp_filetypes = { "markdown" }
-  end,
+  'MeanderingProgrammer/render-markdown.nvim',
+  ft = { 'markdown' },
+  dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' },
+  opts = {},
 }
-
-
-

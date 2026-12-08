@@ -17,7 +17,7 @@ return {
         vim.keymap.set("n", "<leader>aa", "<cmd>AerialToggle<CR>", kopts("aerial toggle"))
         vim.keymap.set("n", "<leader>af", "<cmd>AerialOpen<CR>", kopts("aerial open or focus"))
         vim.keymap.set("n", "<leader>an", "<cmd>AerialNavOpen<CR>", kopts("aerial float nav open"))
-        vim.keymap.set("n", "<leader>at", "<cmd>Telescope aerial<CR>", kopts("aerial in telescope"))
+        vim.keymap.set("n", "<leader>at", function() require("aerial").snacks_picker() end, kopts("aerial symbols in picker"))
       end,
 
       keymaps = {
