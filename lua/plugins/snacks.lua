@@ -31,6 +31,8 @@ return {
     input = { enabled = true }, -- nicer vim.ui.input (e.g. LSP rename)
     notifier = { enabled = true }, -- vim.notify as toasts; history: <leader>fn
     words = { enabled = true }, -- highlight LSP references of the word under cursor; ]] / [[ are aerial's, so no jumps
+    scroll = { enabled = true }, -- smooth scrolling (<C-d>/<C-u>, gg/G, search jumps)
+    statuscolumn = { enabled = true }, -- marks/diagnostics left of the numbers, folds and git signs right
 
     picker = {
       enabled = true,
@@ -64,6 +66,8 @@ return {
   },
 
   keys = {
+    -- buffers + recent + project files in one list, frequently used ones first
+    { '<leader><leader>', picker('smart'), desc = 'Picker: smart (buffers, recent, files)' },
     { '<leader>ff', picker('files'), desc = 'Picker: find files' },
     { '<leader>fg', picker('grep'), desc = 'Picker: live grep' },
     { '<leader>fb', picker('buffers'), desc = 'Picker: buffers' },

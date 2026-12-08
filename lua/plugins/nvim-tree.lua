@@ -20,6 +20,36 @@ local function update_keymap()
 end
 
 
+-- side panels that must not keep nvim open on their own
+local sidebar_ft = { NvimTree = true, aerial = true, trouble = true }
+
+-- :q (or <leader>bb) on the last editor window: close the side panels too, so nvim quits
+-- instead of leaving a lone tree window (approach from the nvim-tree wiki, "Auto Close")
+local function close_sidebars_on_last_quit()
+  vim.api.nvim_create_autocmd("QuitPre", {
+    group = vim.api.nvim_create_augroup("user_close_sidebars", { clear = true }),
+    callback = function()
+      local sidebars, normal = {}, 0
+      for _, w in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+        if vim.api.nvim_win_get_config(w).relative == "" then
+          if sidebar_ft[vim.bo[vim.api.nvim_win_get_buf(w)].filetype] then
+            table.insert(sidebars, w)
+          else
+            normal = normal + 1
+          end
+        end
+      end
+      -- the window being quit is the only normal one left
+      if normal == 1 then
+        for _, w in ipairs(sidebars) do
+          pcall(vim.api.nvim_win_close, w, true)
+        end
+      end
+    end,
+  })
+end
+
+
 return {
   "nvim-tree/nvim-tree.lua",
   version = "*",
@@ -56,6 +86,7 @@ return {
 
     }
     update_keymap()
+    close_sidebars_on_last_quit()
 
   end,
 }

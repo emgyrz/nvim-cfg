@@ -18,6 +18,7 @@ return {
     completion = {
       -- like nvim-cmp with completeopt=noselect: nothing selected until <Tab>
       list = { selection = { preselect = false, auto_insert = true } },
+      menu = { border = 'rounded' },
       documentation = { auto_show = true, window = { border = 'rounded' } },
     },
 

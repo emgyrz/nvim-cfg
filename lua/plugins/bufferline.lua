@@ -35,6 +35,8 @@ return {
     vim.api.nvim_set_keymap('n', '<leader>bl', '<Cmd>BufferLineCloseLeft<CR>', kopts("close left buffers"))
     vim.api.nvim_set_keymap('n', '<leader>bm', '<Cmd>BufferLineMoveNext<CR>', kopts("move right"))
     vim.api.nvim_set_keymap('n', '<leader>bp', '<Cmd>BufferLineMovePrev<CR>', kopts("move left"))
+    -- a letter appears on every tab, press it to jump there
+    vim.api.nvim_set_keymap('n', '<leader>bj', '<Cmd>BufferLinePick<CR>', kopts("pick a buffer by letter"))
 
   end,
 }
