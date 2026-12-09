@@ -17,7 +17,9 @@ opt.tabstop = 2 -- insert 2 spaces for a tab
 opt.shiftwidth = 2 -- the number of spaces inserted for each indentation
 opt.expandtab = true -- convert tabs to spaces
 
-opt.wrap = false
+opt.wrap = true
+opt.linebreak = true -- wrap at word boundaries
+opt.breakindent = true -- keep indent on wrapped lines
 
 
 opt.ignorecase = true
