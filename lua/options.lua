@@ -28,7 +28,6 @@ opt.cursorline = true -- highlight the current line
 
 
 opt.termguicolors = true
-opt.background = "dark"
 opt.signcolumn = "yes"
 
 

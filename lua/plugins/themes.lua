@@ -1,4 +1,3 @@
--- not loaded at startup; available via :colorscheme kanagawa / Snacks.picker.colorschemes()
 local kanagawa = {
   "rebelot/kanagawa.nvim",
   lazy = true,
@@ -16,16 +15,14 @@ local kanagawa = {
 }
 
 
+-- the theme itself is chosen in lua/config/theme.lua (<leader>ut), all of these load on demand
 local gruvbox = {
   "ellisonleao/gruvbox.nvim",
-  lazy = false,
-  priority = 1000,
+  lazy = true,
   config = function()
     require("gruvbox").setup({
       contrast = "hard", -- "hard" | "" (medium) | "soft"
     })
-    vim.o.background = "light" -- "dark" for the dark gruvbox
-    vim.cmd([[colorscheme gruvbox]])
   end,
 }
 
