@@ -2,6 +2,17 @@ local function picker(name, opts)
   return function() Snacks.picker[name](opts) end
 end
 
+local function terminal()
+  Snacks.terminal.toggle(nil, {
+    win = {
+      keys = {
+        hide_slash = { '<C-/>', 'hide', mode = { 'n', 't' }, desc = 'Terminal: hide' },
+        hide_underscore = { '<C-_>', 'hide', mode = { 'n', 't' }, desc = 'which_key_ignore' },
+      },
+    },
+  })
+end
+
 -- picker actions carried over from the old telescope config
 local actions = {
   -- `p`: put the unnamed register into the search field
@@ -80,5 +91,9 @@ return {
     { '<leader>fn', picker('notifications'), desc = 'Picker: notification history' },
     { '<leader>fp', '<Cmd>AutoSession search<CR>', desc = 'Picker: sessions' },
     { '<leader>hl', picker('git_diff'), desc = 'Picker: git diff hunks' },
+    -- terminal: <C-/> opens/hides it (terminals send <C-/> as <C-_>, so map both). The keys to
+    -- hide it from inside are set on this terminal only: Claude uses <C-_> for undo
+    { '<C-/>', function() terminal() end, desc = 'Terminal: toggle' },
+    { '<C-_>', function() terminal() end, desc = 'which_key_ignore' },
   },
 }

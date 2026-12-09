@@ -19,6 +19,7 @@ vim.keymap.set('n', '[b', '<Cmd>bprevious<CR>', kopts('switch to the prev buffer
 
 
 vim.keymap.set({ 'n', 'i', 'x' }, '<C-s>', '<Cmd>write<CR>', kopts('save file'))
+vim.keymap.set('t', '<C-q>', [[<C-\><C-n>]], kopts('exit terminal mode'))
 
 
 vim.keymap.set('n', '<F1>', vim.diagnostic.open_float, kopts('show diagnostics in a floating window'))
