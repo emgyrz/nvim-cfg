@@ -1,7 +1,7 @@
+-- not loaded at startup; available via :colorscheme kanagawa / Snacks.picker.colorschemes()
 local kanagawa = {
   "rebelot/kanagawa.nvim",
-  lazy = false,
-  priority = 1000,
+  lazy = true,
   config = function()
     require("kanagawa").setup({
       colors = {
@@ -12,33 +12,34 @@ local kanagawa = {
       },
     })
     -- variants: kanagawa-wave (default), kanagawa-dragon (darker), kanagawa-lotus (light)
-    vim.cmd([[colorscheme kanagawa]])
   end,
 }
 
 
--- not loaded at startup; still available via :colorscheme gruvbox / Snacks.picker.colorschemes()
 local gruvbox = {
   "ellisonleao/gruvbox.nvim",
-  lazy = true,
-  opts = {},
+  lazy = false,
+  priority = 1000,
+  config = function()
+    require("gruvbox").setup({
+      contrast = "hard", -- "hard" | "" (medium) | "soft"
+    })
+    vim.o.background = "light" -- "dark" for the dark gruvbox
+    vim.cmd([[colorscheme gruvbox]])
+  end,
 }
 
 
-local tokyonight = {
-  "folke/tokyonight.nvim",
-  lazy = false, -- make sure we load this during startup if it is your main colorscheme
-  priority = 1000, -- make sure to load this before all the other start plugins
-  config = function()
-    -- load the colorscheme here
-    vim.cmd([[colorscheme tokyonight-storm]])
-    -- vim.cmd([[colorscheme tokyonight-day]])
-    -- vim.cmd([[colorscheme tokyonight]])
-  end,
+-- not loaded at startup; variants: nightfox, dayfox (light), dawnfox (light, softer),
+-- duskfox, nordfox, terafox, carbonfox — :colorscheme dayfox or Snacks.picker.colorschemes()
+local nightfox = {
+  "EdenEast/nightfox.nvim",
+  lazy = true,
 }
 
 
 return {
-  kanagawa,
   gruvbox,
+  kanagawa,
+  nightfox,
 }

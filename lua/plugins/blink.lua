@@ -35,6 +35,8 @@ return {
 
     cmdline = {
       completion = {
+        -- same as in the buffer: nothing selected until the first <Tab>
+        list = { selection = { preselect = false, auto_insert = true } },
         menu = {
           auto_show = function() return vim.fn.getcmdtype() == ':' end,
         },
