@@ -79,5 +79,6 @@ return {
     { '<leader>fd', picker('diagnostics'), desc = 'Picker: diagnostics' },
     { '<leader>fn', picker('notifications'), desc = 'Picker: notification history' },
     { '<leader>fp', '<Cmd>AutoSession search<CR>', desc = 'Picker: sessions' },
+    { '<leader>hl', picker('git_diff'), desc = 'Picker: git diff hunks' },
   },
 }

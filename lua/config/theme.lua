@@ -16,6 +16,18 @@ local function read()
   return default
 end
 
+-- At startup nvim asks the terminal for its background colour and sets 'background' from the
+-- answer, which can arrive after the theme is applied (a dark terminal then breaks a light
+-- theme). nvim turns this off only when 'background' was set by :set in vimscript, not from Lua
+-- as here, so switch it off explicitly: the theme is chosen by hand.
+-- (the 'nvim.tty' group exists only with a terminal UI, not in headless mode or GUIs)
+local ok_tty, tty_autocmds = pcall(vim.api.nvim_get_autocmds, { group = 'nvim.tty', event = 'TermResponse' })
+for _, au in ipairs(ok_tty and tty_autocmds or {}) do
+  if au.desc and au.desc:find("'background'", 1, true) then
+    vim.api.nvim_del_autocmd(au.id)
+  end
+end
+
 -- the theme as it was given to :colorscheme, and the 'background' it ended up with
 local current = { name = nil, background = nil }
 
@@ -27,6 +39,12 @@ local function apply(theme)
   end
   return ok
 end
+
+-- Plugins have already set their highlights against nvim's built-in colours by now. Themes clear
+-- highlights only when switching from another theme (g:colors_name set), and plugins like
+-- bufferline never overwrite existing groups, so start from a clean slate the way a theme switch
+-- does; plugins re-derive their colours on the ColorScheme event.
+vim.cmd('hi clear')
 
 -- theme plugins are lazy-loaded by lazy.nvim on :colorscheme
 if not apply(read()) then
