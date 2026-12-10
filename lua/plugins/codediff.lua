@@ -3,7 +3,10 @@
 return {
   'esmuellert/codediff.nvim',
   cmd = 'CodeDiff',
-  opts = {},
+  opts = {
+    -- ]c on the last hunk of a file goes on to the first hunk of the next file ([c likewise back)
+    diff = { cycle_hunks_across_files = true },
+  },
   config = function(_, opts)
     require('codediff').setup(opts)
     -- codediff derives its colours from DiffAdd/DiffDelete and updates them on ColorScheme,

@@ -19,8 +19,23 @@ return {
         end
 
         -- Navigation
+        -- In a codediff tab its own ]c/[c must win (they cross into the next file);
+        -- gitsigns attaches later and would otherwise shadow them on the working-tree buffer.
+        local function codediff_nav(fn)
+          if not package.loaded['codediff'] then
+            return false
+          end
+          if not require('codediff.ui.lifecycle').get_session(vim.api.nvim_get_current_tabpage()) then
+            return false
+          end
+          require('codediff.ui.view.navigation')[fn]()
+          return true
+        end
+
         map('n', ']c', function()
-          if vim.wo.diff then
+          if codediff_nav('next_hunk') then
+            return
+          elseif vim.wo.diff then
             vim.cmd.normal({']c', bang = true})
           else
             gitsigns.nav_hunk('next')
@@ -28,7 +43,9 @@ return {
         end, 'move to the next hunk')
 
         map('n', '[c', function()
-          if vim.wo.diff then
+          if codediff_nav('prev_hunk') then
+            return
+          elseif vim.wo.diff then
             vim.cmd.normal({'[c', bang = true})
           else
             gitsigns.nav_hunk('prev')
