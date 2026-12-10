@@ -21,8 +21,7 @@ local function build_langmap(en, ru)
 end
 
 return {
-  -- fork of Wansmer/langmapper.nvim: Cyrillic Ё instead of Latin Ë on the ~ key
-  'emgyrz/langmapper.nvim',
+  'Wansmer/langmapper.nvim',
   lazy = false,
   priority = 10000, -- before every other plugin, so their mappings get translated too
   config = function()
